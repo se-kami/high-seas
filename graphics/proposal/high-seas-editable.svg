@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="360" viewBox="0 0 940 360" role="img" aria-labelledby="title description">
+  <title id="title">High Seas</title>
+  <desc id="description">A teal sailing ship with a DNA motif on its sail, above waves. High Seas: chromosome capture.</desc>
+  <defs><clipPath id="badge"><circle cx="160" cy="155" r="135"/></clipPath></defs>
+  <g transform="translate(30 25)">
+  <circle cx="160" cy="155" r="138" fill="#f6f1e5" stroke="#173f4b" stroke-width="4"/>
+  <g clip-path="url(#badge)">
+    <path d="M164 65V38l36 13-36 14Z" fill="#e98060" stroke="#173f4b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M164 62v158" fill="none" stroke="#173f4b" stroke-width="7" stroke-linecap="round"/>
+    <path d="m148 85-65 114h65Z" fill="#29a99d" stroke="#173f4b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M178 82c31 27 55 61 65 111h-65Z" fill="#fffdf8" stroke="#173f4b" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="none" stroke="#173f4b" stroke-width="3.5" stroke-linecap="round">
+      <path d="M190 128c0 12 20 12 20 23s-20 11-20 23M210 128c0 12-20 12-20 23s20 11 20 23"/>
+      <path d="M190 128h20m-17 8h14m-14 15h14m-14 14h14m-17 9h20" stroke-width="2.5"/>
+    </g>
+    <path d="M75 214h181l-24 30c-13 15-33 23-60 23h-31c-24 0-41-10-52-28Z" fill="#173f4b"/>
+    <path d="M100 221h129" fill="none" stroke="#f6f1e5" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#f6f1e5">
+      <circle cx="129" cy="239" r="5"/>
+      <circle cx="163" cy="239" r="5"/>
+      <circle cx="197" cy="239" r="5"/>
+    </g>
+    <path d="M34 265c18-14 34-14 52 0s34 14 52 0 34-14 52 0 34 14 52 0 34-14 52 0v45H34Z" fill="#29a99d"/>
+    <path d="M34 265c18-14 34-14 52 0s34 14 52 0 34-14 52 0 34 14 52 0 34-14 52 0" fill="none" stroke="#f6f1e5" stroke-width="6"/>
+    <path d="M71 284c15-10 27-10 42 0s27 10 42 0 27-10 42 0 27 10 42 0" fill="none" stroke="#173f4b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  </g>
+  <g fill="#173f4b" font-family="Liberation Sans, Arial, sans-serif">
+    <text x="380" y="173" font-size="82" font-weight="700" letter-spacing="2">HIGH SEAS</text>
+    <text x="386" y="221" font-size="22" font-weight="400" letter-spacing="4">CHROMOSOME CAPTURE</text>
+  </g>
+</svg>
