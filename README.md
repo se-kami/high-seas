@@ -15,61 +15,66 @@ chromosome conformation capture techniques for rational biopesticide design" pro
 
 ## Overview - drylab
 
-We base the dry‑lab workflow on the nf-core/hic Nextflow pipeline (nf-core/hic v2.1.0). See the official pipeline documentation: https://nf-co.re/hic/2.1.0/
+The dry-lab workflow is based on [nf-core/hic v2.1.0](https://nf-co.re/hic/2.1.0/), included as the `hic` Git submodule. The upstream pipeline provides mapping, filtering, and contact-map generation.
 
+### Current status and planned work
 
+This repository currently contains the upstream pipeline submodule and project documentation. High Seas-specific parameter profiles and helper scripts are planned:
 
-Summary of how we use and adapt nf-core/hic for bacterial Hi‑C:
-- Use nf-core/hic v2.1.0 as the core processing pipeline for mapping, filtering, and building contact maps.
-- Apply bacteria-specific presets and parameter changes (smaller genome sizes, enzyme cut-site handling, single‑chromosome/plasmid-aware references).
-- Add steps for toxic protein gene interaction detection and phage interaction screening that feed into the main pipeline outputs.
-- Adjust binning, normalization, and QC thresholds to reflect prokaryotic Hi‑C data characteristics.
-- Retain provenance and citation: Servant et al., nf-core/hic v2.1.0 (see link above) and document any local modifications in the repo (changes/patch files and a short workflow README).
+- Bacteria-specific presets for genome size, enzyme cut sites, and chromosome/plasmid references.
+- Binning, normalization, and QC settings suited to bacterial Hi-C data.
+- Toxic protein gene interaction detection and phage interaction screening.
+- Documentation of local adaptations and their validation on bacterial datasets.
 
-This repository contains the adaptation layer (parameter profiles, helper scripts, and documentation) needed to run and validate nf-core/hic on bacterial datasets.
-
-Servant, N., Ewels, P., Garcia, M. U., Talbot, A., Peltzer, A., & Miller, E. (2023). nf-core/hic: nf-core/hic v2. 1.0. Zenodo.
-
-to make it suitable for bacterial Hi-C
-
-## Features
-
-- Basic Chromosomal Conformation description
-- Toxic protein genes interation detection
-- Phage detection — looking for interactions with phage-alika DNA
+Servant, N., Ewels, P., Garcia, M. U., Talbot, A., Peltzer, A., & Miller, E. (2023). nf-core/hic: nf-core/hic v2.1.0. Zenodo.
 
 ## Getting Started
 
 ### Prerequisites
 
+- Git, to clone this repository and its submodule.
+- [Nextflow and a compatible Java runtime](https://www.nextflow.io/docs/latest/install.html). The pinned pipeline declares Nextflow 22.10.1 or later as its minimum requirement.
+- Docker, installed and running, for the example below.
+- Internet access to download the example inputs and container images.
 
 ### Installation
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/mmcharchuta/high-seas.git
-   ```
-2. Install dependencies:
-   ```
-   # example
-   npm install
-   ```
+Clone the repository with its pinned pipeline submodule:
 
-### Usage
+```bash
+git clone --recurse-submodules https://github.com/mmcharchuta/high-seas.git
+cd high-seas
+```
 
-Explain how to run the project, with example commands:
+If you already cloned the repository, initialize the submodule from the repository root:
+
+```bash
+git submodule update --init --recursive
 ```
-# example
-npm start
+
+### Run the upstream example
+
+From the repository root, run the small example bundled with nf-core/hic:
+
+```bash
+nextflow run ./hic \
+    -profile test,docker \
+    --outdir ./results/nf-core-demo
 ```
+
+The `test` profile supplies example inputs and parameters; `docker` runs the pipeline tools in containers. This example uses upstream yeast data to check the basic pipeline setup. Validation of the planned High Seas bacterial adaptations remains future work.
+
+Results are written to `results/nf-core-demo`; see the [upstream output documentation](https://nf-co.re/hic/2.1.0/docs/output/) for details. Nextflow also creates a `work` directory and execution logs in the working directory. To resume an interrupted run, repeat the command with `-resume`, keeping the working directory and its Nextflow state.
+
+For your own data, follow the [versioned nf-core/hic usage guide](https://nf-co.re/hic/2.1.0/docs/usage/) for the sample sheet, reference inputs, and parameters. High Seas-specific bacterial presets are not yet provided.
 
 ## Contributing
 
-Contributions welcome! Please open an issue for discussion before sending significant changes. Follow the repo's contribution guidelines (we will add `CONTRIBUTING.md` when ready).
+Contributions welcome! Please open an issue for discussion before sending significant changes. Follow the [contribution guidelines](CONTRIBUTING.md).
 
 ## License
 
-This project is licensed under the MIT License (SPDX: MIT). The full text of the license is provided in the LICENSE file at the repository root.
+This project is licensed under the MIT License (SPDX: MIT). The full text of the license is provided in [LICENSE.txt](LICENSE.txt).
 
 Copyright (c) 2025 Mikołaj Mieszko Charchuta, Łukasz Kopeć
 
